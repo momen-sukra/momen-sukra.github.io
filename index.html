@@ -268,9 +268,9 @@
           <input type="checkbox" name="publish_ok" value="yes">
           <span>موافق إن رأيي يظهر للناس على الموقع، من غير اسمي ولا رقمي</span>
         </label>
-        <button class="sukra-send" id="review-submit" type="submit">ابعت رأيك</button>
+        <button class="sukra-send" id="review-submit" type="submit">ابعت رأيك على واتساب</button>
         <p class="sukra-status" id="review-status" role="status" aria-live="polite"></p>
-        <p class="sukra-note">رأيك ونجومك بيوصلوا لصاحب المحل. مش بناخد منك اسم ولا رقم.</p>
+        <p class="sukra-note">رأيك ونجومك هيوصلوا لصاحب المحل على واتساب. مش بناخد منك اسم ولا رقم.</p>
       </form>
     </div>
   </section>
@@ -321,18 +321,17 @@
     var prod=document.getElementById('product');
     if(!prod.value){status.textContent='اختار المنتج الأول';prod.focus();return;}
     if(!picked){status.textContent='اختار كام نجمة الأول ⭐';return;}
-    btn.disabled=true;
-    status.textContent='بيبعت...';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){if(!r.ok){throw new Error('status '+r.status);}return r;})
-      .then(function(){
-        form.reset();paint(0);
-        status.textContent='شكرًا! رأيك وصل. ♥';
-      })
-      .catch(function(){
-        status.textContent='مش قادر أبعت دلوقتي. جرّب تاني بعد شوية.';
-      })
-      .then(function(){btn.disabled=false;});
+    var stars=Number(picked.value);
+    var comment=(document.getElementById('comment').value||'').trim();
+    var okEl=form.querySelector('input[name="publish_ok"]');
+    var ok=okEl&&okEl.checked;
+    var msg='رأيي في سُكْرَة\nالمنتج: '+prod.value+'\nالنجوم: ';
+    for(var i=0;i<stars;i++){msg+='⭐';}
+    if(comment){msg+='\nرأيي: '+comment;}
+    msg+='\n'+(ok?'موافق يظهر رأيي على الموقع من غير اسمي ولا رقمي.':'مش موافق يظهر رأيي على الموقع.');
+    status.textContent='بيفتح واتساب… ابعت الرسالة اللي جواه وأنا هوصلني رأيك ♥';
+    window.open('https://wa.me/201061825594?text='+encodeURIComponent(msg),'_blank');
+    btn.disabled=false;
   });
 })();
 </script>
