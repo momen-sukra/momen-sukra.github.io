@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُكْرَة | كاندي دشنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0B3B3B; --night2:#082A2A; --cream:#FFF4DE; --gold:#FFC13B;
+    --pink:#FF5C93; --mint:#2FD3B4; --purple:#7C6CF0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:#12312F;font-family:'Cairo',"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+  .display{font-family:'Baloo Bhaijaan 2','Cairo',Tahoma,sans-serif}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%, #14544F 0%, var(--night) 45%, var(--night2) 100%);
+    padding:34px 22px 54px;border-radius:0 0 44px 44px;box-shadow:0 22px 60px rgba(8,42,42,.35)}
+  .blob{position:absolute;border-radius:50%;opacity:.9}
+  .b1{width:130px;height:130px;background:var(--pink);top:-40px;right:-30px;opacity:.85}
+  .b2{width:80px;height:80px;background:var(--gold);bottom:26px;left:-22px}
+  .b3{width:44px;height:44px;background:var(--mint);top:170px;left:22px;opacity:.65}
+  .b4{width:28px;height:28px;background:var(--purple);top:104px;right:110px;opacity:.6}
+
+  .badge{display:inline-block;position:relative;z-index:2;
+    background:rgba(255,193,59,.14);color:var(--gold);border:1.5px solid rgba(255,193,59,.55);
+    padding:7px 18px;border-radius:999px;font-size:13px;font-weight:700}
+  .lolli{position:relative;z-index:2;margin:6px auto 10px;width:78px;height:100px}
+  .lolli svg{width:78px;height:100px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
+  h1{position:relative;z-index:2;margin:6px 0 0;font-size:clamp(76px,20vw,132px);line-height:1.05;
+    background:linear-gradient(180deg,#FFF7E4 0%,var(--gold) 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 12px 34px rgba(255,193,59,.2)}
+  .latin{position:relative;z-index:2;margin:0;color:#9FE6D8;font-weight:600;letter-spacing:9px;font-size:13px;opacity:.85}
+  .tag{position:relative;z-index:2;margin:18px auto 0;max-width:440px;color:#EAF7F3;font-size:17px;opacity:.94}
+  .cta{position:relative;z-index:2;display:inline-block;margin-top:24px;background:var(--gold);color:#2A1B00;
+    text-decoration:none;font-weight:800;font-size:17px;padding:15px 36px;border-radius:999px;
+    box-shadow:0 12px 26px rgba(255,193,59,.32)}
+
+
+  .stk{position:absolute;z-index:1;pointer-events:none;opacity:.95}
+  .strip{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0 2px;flex-wrap:wrap}
+  .strip svg{width:38px;height:38px}
+  .strip svg:nth-child(odd){transform:rotate(-12deg)}
+  .strip svg:nth-child(even){transform:rotate(10deg)}
+  /* content */
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  section{padding:44px 0 4px}
+  h2{font-size:25px;margin:0 0 16px;color:var(--night)}
+  h2 em{font-style:normal;color:var(--pink)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{background:#fff;border-radius:20px;padding:16px 12px;text-align:center;
+    box-shadow:0 10px 24px rgba(11,59,59,.07);border:1px solid #F1E5CE}
+  .card svg{width:64px;height:64px}
+  .card h3{margin:6px 0 2px;font-size:15px;color:var(--night)}
+  .card p{margin:0;font-size:12.5px;color:#5A6F6C;line-height:1.6}
+
+  .price{margin-top:8px;display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(135deg,var(--night) 0%,#14544F 100%);color:var(--cream);
+    border-radius:24px;padding:22px 26px;box-shadow:0 16px 40px rgba(11,59,59,.28)}
+  .price .lbl{font-size:15px;opacity:.85}
+  .price .val{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:44px;color:var(--gold);line-height:1}
+  .price .val small{font-size:17px;color:var(--cream);opacity:.9;margin-inline-start:6px}
+
+  .why{display:grid;gap:12px}
+  .why div{background:#fff;border-radius:18px;padding:16px 18px;border-inline-start:6px solid var(--gold);
+    box-shadow:0 8px 20px rgba(11,59,59,.06);font-size:14.5px;color:#3F5C59}
+  .why b{color:var(--night)}
+
+  .info{background:#fff;border-radius:24px;padding:8px 20px;box-shadow:0 10px 26px rgba(11,59,59,.08)}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed #EFE3CB}
+  .row:last-child{border-bottom:0}
+  .row .k{font-weight:800;color:var(--night);min-width:74px;font-size:14px}
+  .row .v{font-size:14.5px;color:#4E6663}
+
+  footer{text-align:center;padding:38px 20px 120px;color:#7C918E;font-size:13px}
+  .sticky{position:fixed;bottom:0;right:0;left:0;padding:14px 18px 18px;
+    background:linear-gradient(180deg,rgba(255,244,222,0) 0%,var(--cream) 55%)}
+  .sticky a{display:block;text-align:center;background:var(--night);color:var(--cream);text-decoration:none;
+    font-weight:800;padding:16px;border-radius:16px;font-size:16px;box-shadow:0 12px 30px rgba(11,59,59,.3)}
+  @media(max-width:560px){ .grid{grid-template-columns:repeat(2,1fr)} .price .val{font-size:36px} }
+
+  /* review form */
+  .sukra-review{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 26px rgba(11,59,59,.08)}
+  .sukra-legend{display:block;font-weight:800;color:var(--night);font-size:14.5px;margin:0 0 10px}
+  .sukra-stars{border:0;margin:0 0 14px;padding:0;min-width:0}
+  .sukra-star-row{display:flex;gap:2px;justify-content:center;padding:2px 0 4px}
+  .sukra-star-row input{position:absolute;opacity:0;width:1px;height:1px}
+  .sukra-star-row label{font-size:38px;line-height:1;color:#E7DCC6;cursor:pointer;transition:color .12s;padding:0 3px}
+  .sukra-star-row label.is-on{color:var(--gold)}
+  .sukra-star-row input:focus-visible + label{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+  .sukra-select{width:100%;box-sizing:border-box;border:1.5px solid #EFE3CB;border-radius:16px;padding:13px 14px;font:inherit;font-size:15px;font-weight:600;color:#12312F;background:#FFFDF7 url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B3B3B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center;background-size:15px;appearance:none;-webkit-appearance:none;margin:0 0 18px;cursor:pointer}
+  .sukra-select:focus{outline:2px solid var(--mint);outline-offset:1px}
+  .sukra-review textarea{width:100%;box-sizing:border-box;border:1.5px solid #EFE3CB;border-radius:16px;padding:12px 14px;font:inherit;font-size:14.5px;color:#12312F;background:#FFFDF7;resize:vertical;min-height:92px}
+  .sukra-review textarea:focus{outline:2px solid var(--mint);outline-offset:1px}
+  .sukra-send{display:block;width:100%;margin-top:14px;background:var(--night);color:var(--cream);border:0;font:inherit;font-weight:800;font-size:16px;padding:15px;border-radius:16px;cursor:pointer}
+  .sukra-send[disabled]{opacity:.6}
+  .sukra-status{margin:12px 0 0;font-size:14px;color:var(--night);text-align:center;font-weight:700}
+  .sukra-status:empty{display:none}
+  .sukra-consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:13.5px;color:#3F5C59;line-height:1.65;cursor:pointer}
+  .sukra-consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#0B3B3B;flex:none}
+  .sukra-sub{margin:-6px 0 14px;font-size:13.5px;color:#5A6F6C}
+  .sukra-quote{background:#fff;border-radius:18px;padding:16px 18px;border-inline-start:6px solid var(--pink);box-shadow:0 8px 20px rgba(11,59,59,.06);margin-bottom:12px}
+  .sukra-quote-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .sukra-quote-stars{color:var(--gold);font-size:18px;letter-spacing:2px;direction:ltr;unicode-bidi:isolate}
+  .sukra-quote-prod{font-weight:800;font-size:13px;color:var(--night);background:#FFF3DC;border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .sukra-quote p{margin:0;font-size:14.5px;color:#3F5C59;line-height:1.8}
+  .sukra-note{margin:10px 0 0;font-size:12px;color:#7C918E;text-align:center;line-height:1.7}
+  .sukra-hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <span class="blob b3"></span><span class="blob b4"></span>
+
+  <span class="stk" style="top:22px;left:26px;width:54px;transform:rotate(-16deg)">
+    <svg viewBox="0 0 100 100"><path d="M18 28 L38 50 L18 72 Z" fill="#2FD3B4"/><path d="M82 28 L62 50 L82 72 Z" fill="#2FD3B4"/><rect x="34" y="28" width="32" height="44" rx="15" fill="#FF5C93"/></svg>
+  </span>
+  <span class="stk" style="bottom:40px;right:30px;width:46px;transform:rotate(14deg)">
+    <svg viewBox="0 0 100 100"><polygon points="50,14 60,40 88,42 66,60 74,86 50,70 26,86 34,60 12,42 40,40" fill="#FFC13B"/></svg>
+  </span>
+  <span class="stk" style="top:150px;right:34px;width:34px;transform:rotate(-8deg)">
+    <svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="34" ry="22" fill="#7C6CF0" transform="rotate(-20 50 50)"/></svg>
+  </span>
+  <span class="badge">معاك دايمة على الحلوة</span>
+
+  <div class="lolli">
+    <svg viewBox="0 0 100 130" aria-hidden="true">
+      <circle cx="50" cy="46" r="38" fill="#FF5C93"/>
+      <path d="M50 12 A34 34 0 0 1 50 80 A24 24 0 0 1 50 32 A14 14 0 0 0 50 60"
+            stroke="#FFF4DE" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="45" y="80" width="10" height="46" rx="5" fill="#FFC13B"/>
+    </svg>
+  </div>
+
+  <h1 class="display">سُكْرَة</h1>
+  <p class="latin">S U K R A</p>
+  <p class="tag">كل اللي نفسك فيه هتلاقيه هنا.</p>
+  <a class="cta" href="#where">شوف المكان</a>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <h2>إيه اللي <em>عندنا</em></h2>
+    <div class="grid">
+
+      <div class="card">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="#FF5C93"/>
+          <path d="M50 14 A28 28 0 0 1 50 70 A19 19 0 0 1 50 32 A10 10 0 0 0 50 52"
+                stroke="#FFF4DE" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="46" y="70" width="8" height="26" rx="4" fill="#FFC13B"/></svg>
+        <h3>مصاصات</h3><p>أشكال وألوان</p>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 100 100">
+          <path d="M18 28 L38 50 L18 72 Z" fill="#2FD3B4"/>
+          <path d="M82 28 L62 50 L82 72 Z" fill="#2FD3B4"/>
+          <rect x="34" y="28" width="32" height="44" rx="15" fill="#FF5C93"/>
+          <circle cx="50" cy="50" r="6" fill="#FFF4DE" opacity=".65"/></svg>
+        <h3>كاندي ملفوف</h3><p>الكلاسيك اللي بيعجب الكل</p>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 100 100">
+          <rect x="20" y="30" width="60" height="46" rx="13" fill="#FFFDF7" stroke="#E9DDC5" stroke-width="3"/>
+          <rect x="29" y="39" width="16" height="11" rx="5" fill="#F4EBD8"/></svg>
+        <h3>مارشميلو</h3><p>خفيف وكبير</p>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 100 100">
+          <circle cx="34" cy="24" r="9" fill="#FFC13B"/><circle cx="66" cy="24" r="9" fill="#FFC13B"/>
+          <circle cx="50" cy="42" r="20" fill="#FFC13B"/>
+          <rect x="34" y="56" width="32" height="28" rx="13" fill="#FFC13B"/>
+          <circle cx="43" cy="40" r="3" fill="#4A3200"/><circle cx="57" cy="40" r="3" fill="#4A3200"/></svg>
+        <h3>جلي بير</h3><p>اللي الأطفال بيحبوه</p>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 100 100">
+          <ellipse cx="34" cy="40" rx="17" ry="11" fill="#7C6CF0" transform="rotate(-20 34 40)"/>
+          <ellipse cx="66" cy="52" rx="17" ry="11" fill="#FF5C93" transform="rotate(15 66 52)"/>
+          <ellipse cx="44" cy="70" rx="17" ry="11" fill="#2FD3B4" transform="rotate(-8 44 70)"/></svg>
+        <h3>جيلي بينز</h3><p>حامض وحلو</p>
+      </div>
+
+      <div class="card">
+        <svg viewBox="0 0 100 100">
+          <polygon points="50,14 60,40 88,42 66,60 74,86 50,70 26,86 34,60 12,42 40,40" fill="#FFC13B"/></svg>
+        <h3>حلويات مشكّلة</h3><p>ميكس على ذوقك</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="price">
+      <span class="lbl">يبدأ من</span>
+      <span class="val">١٠<small>جنيه</small></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>ليه <em>سُكْرَة</em></h2>
+    <div class="why">
+      <div><b>كل حاجة قدامك.</b> تشوف بعينك قبل ما تختار، وتاخد اللي نفسك فيه.</div>
+      <div><b>أسعار على قد الإيد.</b> تبدأ من ١٠ جنيه.</div>
+      <div><b>نفس المكان.</b> فتعرف تلاقيني من غير ما تسأل.</div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="#FF5C93"/><rect x="46" y="70" width="8" height="26" rx="4" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="46" rx="13" fill="#FFFDF7" stroke="#E9DDC5" stroke-width="3"/></svg>
+    <svg viewBox="0 0 100 100"><polygon points="50,14 60,40 88,42 66,60 74,86 50,70 26,86 34,60 12,42 40,40" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><ellipse cx="34" cy="40" rx="17" ry="11" fill="#7C6CF0" transform="rotate(-20 34 40)"/><ellipse cx="66" cy="52" rx="17" ry="11" fill="#FF5C93" transform="rotate(15 66 52)"/></svg>
+    <svg viewBox="0 0 100 100"><circle cx="34" cy="24" r="9" fill="#FFC13B"/><circle cx="66" cy="24" r="9" fill="#FFC13B"/><circle cx="50" cy="42" r="20" fill="#FFC13B"/><rect x="34" y="56" width="32" height="28" rx="13" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><path d="M18 28 L38 50 L18 72 Z" fill="#2FD3B4"/><path d="M82 28 L62 50 L82 72 Z" fill="#2FD3B4"/><rect x="34" y="28" width="32" height="44" rx="15" fill="#FF5C93"/></svg>
+  </div>
+  <section id="where">
+    <h2>فين <em>وإمتى</em></h2>
+    <div class="info">
+      <div class="row"><span class="k">المكان</span><span class="v">دشنا — شارع المركز، أمام شارع البنزيون</span></div>
+      <div class="row"><span class="k">الميعاد</span><span class="v">بيفتح بالليل</span></div>
+      <div class="row"><span class="k">توصيل</span><span class="v">يوجد توصيل داخل دشنا فقط</span></div>
+      <div class="row"><span class="k">واتساب</span><span class="v" dir="ltr" style="text-align:right">01061825594</span></div>
+    </div>
+  </section>
+
+  <section class="sukra-section" id="sukra-review">
+    <h2 class="sukra-h2">رأيك <em>يهمّني</em></h2>
+    <div class="sukra-review">
+      <form id="review-form" name="sukra-review" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="sukra-review">
+        <p class="sukra-hp"><label>لو أنت روبوت متكتبش هنا: <input name="bot-field"></label></p>
+        <label class="sukra-legend" for="product">قيّم أنهي منتج؟</label>
+        <select id="product" name="product" class="sukra-select">
+          <option value="">اختار المنتج</option>
+          <option value="مصاصات">مصاصات</option>
+          <option value="كاندي ملفوف">كاندي ملفوف</option>
+          <option value="مارشميلو">مارشميلو</option>
+          <option value="جلي بير">جلي بير</option>
+          <option value="جيلي بينز">جيلي بينز</option>
+          <option value="حلويات مشكّلة">حلويات مشكّلة</option>
+        </select>
+        <fieldset class="sukra-stars">
+          <legend class="sukra-legend">كام نجمة للمنتج ده؟</legend>
+          <div class="sukra-star-row" id="star-row">
+            <input type="radio" name="rating" id="s1" value="1"><label for="s1" aria-label="نجمة واحدة">★</label>
+            <input type="radio" name="rating" id="s2" value="2"><label for="s2" aria-label="نجمتين">★</label>
+            <input type="radio" name="rating" id="s3" value="3"><label for="s3" aria-label="تلات نجوم">★</label>
+            <input type="radio" name="rating" id="s4" value="4"><label for="s4" aria-label="أربع نجوم">★</label>
+            <input type="radio" name="rating" id="s5" value="5"><label for="s5" aria-label="خمس نجوم">★</label>
+          </div>
+        </fieldset>
+        <label class="sukra-legend" for="comment">رأيك في سُكْرَة</label>
+        <textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="اكتب رأيك هنا..."></textarea>
+        <label class="sukra-consent">
+          <input type="checkbox" name="publish_ok" value="yes">
+          <span>موافق إن رأيي يظهر للناس على الموقع، من غير اسمي ولا رقمي</span>
+        </label>
+        <button class="sukra-send" id="review-submit" type="submit">ابعت رأيك</button>
+        <p class="sukra-status" id="review-status" role="status" aria-live="polite"></p>
+        <p class="sukra-note">رأيك ونجومك بيوصلوا لصاحب المحل. مش بناخد منك اسم ولا رقم.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sukra-section" id="sukra-reviews" hidden>
+    <h2 class="sukra-h2">آراء <em>مختارة</em></h2>
+    <p class="sukra-sub">آراء اختارها صاحب المحل من زباين سُكْرَة.</p>
+    <div class="sukra-quotes">
+    </div>
+  </section>
+
+</div>
+
+  <div class="strip">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="#FF5C93"/><rect x="46" y="70" width="8" height="26" rx="4" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="46" rx="13" fill="#FFFDF7" stroke="#E9DDC5" stroke-width="3"/></svg>
+    <svg viewBox="0 0 100 100"><polygon points="50,14 60,40 88,42 66,60 74,86 50,70 26,86 34,60 12,42 40,40" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><ellipse cx="34" cy="40" rx="17" ry="11" fill="#7C6CF0" transform="rotate(-20 34 40)"/><ellipse cx="66" cy="52" rx="17" ry="11" fill="#FF5C93" transform="rotate(15 66 52)"/></svg>
+    <svg viewBox="0 0 100 100"><circle cx="34" cy="24" r="9" fill="#FFC13B"/><circle cx="66" cy="24" r="9" fill="#FFC13B"/><circle cx="50" cy="42" r="20" fill="#FFC13B"/><rect x="34" y="56" width="32" height="28" rx="13" fill="#FFC13B"/></svg>
+    <svg viewBox="0 0 100 100"><path d="M18 28 L38 50 L18 72 Z" fill="#2FD3B4"/><path d="M82 28 L62 50 L82 72 Z" fill="#2FD3B4"/><rect x="34" y="28" width="32" height="44" rx="15" fill="#FF5C93"/></svg>
+  </div>
+<footer>سُكْرَة — حلوة وبتفرّح ♥</footer>
+
+<div class="sticky">
+  <a href="https://wa.me/201061825594">كلّمنا على واتساب</a>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('review-form');
+  if(!form) return;
+  var row=document.getElementById('star-row');
+  var labels=row.querySelectorAll('label');
+  var status=document.getElementById('review-status');
+  var btn=document.getElementById('review-submit');
+  function paint(v){
+    for(var i=0;i<labels.length;i++){
+      var n=Number(labels[i].getAttribute('for').slice(1));
+      if(n<=v){labels[i].classList.add('is-on');}else{labels[i].classList.remove('is-on');}
+    }
+  }
+  row.addEventListener('change',function(e){
+    if(e.target&&e.target.name==='rating'){paint(Number(e.target.value));}
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var picked=form.querySelector('input[name="rating"]:checked');
+    var prod=document.getElementById('product');
+    if(!prod.value){status.textContent='اختار المنتج الأول';prod.focus();return;}
+    if(!picked){status.textContent='اختار كام نجمة الأول ⭐';return;}
+    btn.disabled=true;
+    status.textContent='بيبعت...';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){if(!r.ok){throw new Error('status '+r.status);}return r;})
+      .then(function(){
+        form.reset();paint(0);
+        status.textContent='شكرًا! رأيك وصل. ♥';
+      })
+      .catch(function(){
+        status.textContent='مش قادر أبعت دلوقتي. جرّب تاني بعد شوية.';
+      })
+      .then(function(){btn.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
